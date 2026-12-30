@@ -1,5 +1,22 @@
 # ChangeLog
 
+## 1.3.1 (2026-12-30)
+
+- Tested with Dolibarr 24.0.2. No functional changes.
+- Documentation, code comment and cover image corrected.
+
+Upgrading from 1.3.0: replace the module files, settings are kept.
+
+## 1.3.0 (2026-11-30)
+
+Fixes
+- Actual delivery date (BT-72): the field "date of supply" of the invoice (date_pointoftax) was ignored. Order now: date of supply, delivery date, shipment date of the linked shipments (directly or via the order; several days as period BG-14), service period of the lines, invoice date (option). PDF templates that print the shipment date as date of supply and the XML now match.
+
+Improvements
+- Cash discount (Skonto) for XRechnung and ZUGFeRD: new setting ZUGFERD_SKONTO (payment term code:percent:days, e.g. 10DSK:2:10). Standard invoices with an amount due carry `#SKONTO#TAGE=10#PROZENT=2.00#BASISBETRAG=…#` at the start of the payment terms (BT-20). The function `zugferdSkontoConfig()` lets PDF templates use the same setting.
+
+Upgrading from 1.2.x: replace the module files, settings are kept.
+
 ## 1.2.1 (2026-11-10)
 
 - Module ID changed to 231240 (range 231240-231249 reserved for DoliCare on the Dolibarr wiki), required for publication on DoliStore.

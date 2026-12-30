@@ -16,7 +16,9 @@ ZugferdStrictModeHelp = Requires full contact data (phone, e-mail, customer addr
 ZugferdRequireLeitweg = Require Leitweg-ID on the customer
 ZugferdRequireLeitwegHelp = If enabled, no file is created without Leitweg-ID (BT-10). Otherwise the customer code is used as buyer reference.
 ZugferdDeliveryDateIsInvoiceDate = Delivery date = invoice date
-ZugferdDeliveryDateIsInvoiceDateHelp = If no service period is set on the lines, the invoice date is sent as actual delivery date (BT-72).
+ZugferdDeliveryDateIsInvoiceDateHelp = Actual delivery date (BT-72) in this order: field "date of supply" of the invoice, shipment date of the linked shipments (directly or via the order; several days as period BG-14), service period of the lines. If none of these exists and this option is on, the invoice date is sent.
+ZugferdSkonto = Cash discount (XRechnung #SKONTO#)
+ZugferdSkontoHelp = Cash discount per payment term: code:percent:days, several separated by commas, e.g. 10DSK:2:10. For standard invoices with an amount due it is written to the payment terms (BT-20) as #SKONTO#TAGE=10#PROZENT=2.00#BASISBETRAG=…#; basis is the gross invoice amount (as on the PDF), the period counts from the invoice date. PDF templates can use the same setting. The code is in Setup > Dictionaries > Payment terms.
 ZugferdDefaultZeroCategory = VAT category for domestic 0% lines
 ZugferdDefaultZeroCategoryHelp = Only for customers in your own country when the VAT dictionary has no code (E, AE, Z, K, G, O). EU and non-EU customers are detected automatically.
 ZugferdZeroCategoryNone = none (stop export with a message)

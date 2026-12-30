@@ -389,11 +389,26 @@ class ZugferdInvoiceBuilder
 		$deliveryDate = null;
 		$invoicePeriodStart = null;
 		$invoicePeriodEnd = null;
+		// Order: field "date of supply" of the invoice, delivery date, shipment date of the linked
+		// shipments, service period of the lines, invoice date (option)
 		$deliveryTs = 0;
-		if (!empty($invoice->delivery_date)) {
+		if (!empty($invoice->date_pointoftax)) {
+			$deliveryTs = (int) $invoice->date_pointoftax;
+		} elseif (!empty($invoice->delivery_date)) {
 			$deliveryTs = (int) $invoice->delivery_date;
 		} elseif (!empty($invoice->date_livraison)) {
 			$deliveryTs = (int) $invoice->date_livraison;
+		}
+		if (!$deliveryTs && $periodStart === null) {
+			list($shipStart, $shipEnd) = $this->shipmentDates($invoice);
+			if ($shipStart && $shipStart == $shipEnd) {
+				$deliveryTs = $shipStart;
+			} elseif ($shipStart) {
+				// Several shipments on different days: delivery period (BG-14)
+				$periodStart = $shipStart;
+				$periodEnd = $shipEnd;
+				$linesWithoutPeriod = 0;
+			}
 		}
 		if ($periodStart !== null) {
 			$invoicePeriodStart = $this->toDateTime($periodStart);
@@ -414,6 +429,11 @@ class ZugferdInvoiceBuilder
 			$paymentTerms = $invoice->cond_reglement;
 		}
 		$paymentTerms = $this->plainText($paymentTerms);
+		// XRechnung cash discount (Skonto): structured lines at the start of BT-20
+		$skonto = $this->skontoTerms($invoice, $grandTotal, $due);
+		if ($skonto !== '') {
+			$paymentTerms = $skonto.$paymentTerms;
+		}
 
 		$note = $this->plainText(!empty($invoice->note_public) ? $invoice->note_public : '');
 
@@ -1199,6 +1219,77 @@ class ZugferdInvoiceBuilder
 			}
 		}
 		return $code !== '' && isset($codes[$code]);
+	}
+
+	/**
+	 * First and last shipment date of the shipments linked to the invoice (directly or via the order).
+	 *
+	 * @param	Facture	$invoice	Invoice
+	 * @return	array{0:int,1:int}	Timestamps, 0 if none
+	 */
+	protected function shipmentDates($invoice)
+	{
+		if (!method_exists($invoice, 'fetchObjectLinked')) {
+			return array(0, 0);
+		}
+		$invoice->fetchObjectLinked();
+		$shipments = !empty($invoice->linkedObjects['shipping']) ? $invoice->linkedObjects['shipping'] : array();
+		if (empty($shipments) && !empty($invoice->linkedObjects['commande'])) {
+			foreach ($invoice->linkedObjects['commande'] as $order) {
+				$order->fetchObjectLinked();
+				if (!empty($order->linkedObjects['shipping'])) {
+					$shipments = array_merge($shipments, $order->linkedObjects['shipping']);
+				}
+			}
+		}
+		$dates = array();
+		foreach ($shipments as $shipment) {
+			$status = isset($shipment->status) ? (int) $shipment->status : (int) $shipment->statut;
+			if ($status <= 0) {
+				continue;	// drafts and canceled shipments
+			}
+			$d = 0;
+			if (!empty($shipment->date_shipping)) {
+				$d = $shipment->date_shipping;
+			} elseif (!empty($shipment->date_expedition)) {
+				$d = $shipment->date_expedition;
+			} elseif (!empty($shipment->date_delivery)) {
+				$d = $shipment->date_delivery;
+			}
+			if ($d) {
+				$dates[] = (int) $d;
+			}
+		}
+		if (empty($dates)) {
+			return array(0, 0);
+		}
+		return array(min($dates), max($dates));
+	}
+
+	/**
+	 * Cash discount (Skonto) as structured XRechnung payment terms (BT-20), e.g.
+	 * "#SKONTO#TAGE=10#PROZENT=2.00#BASISBETRAG=889.30#". Setup ZUGFERD_SKONTO = code:percent:days,
+	 * several separated by commas, e.g. "10DSK:2:10". Only for standard invoices with an amount due.
+	 *
+	 * The basis is the gross invoice amount (also when partly paid), as on the PDF.
+	 *
+	 * @param	Facture	$invoice	Invoice
+	 * @param	float	$gross		Invoice total incl. VAT (BT-112)
+	 * @param	float	$due		Amount due (BT-115)
+	 * @return	string				Lines ending with a line feed, or ''
+	 */
+	protected function skontoTerms($invoice, $gross, $due)
+	{
+		$cfg = zugferdSkontoConfig($invoice);
+		if (empty($cfg) || (int) $invoice->type !== Facture::TYPE_STANDARD || $due <= 0) {
+			return '';
+		}
+		$text = '#SKONTO#TAGE='.((int) $cfg['days']).'#PROZENT='.number_format($cfg['percent'], 2, '.', '');
+		if (abs($gross - $due) > 0.004) {
+			// BASISBETRAG only if the basis differs from the amount due (BT-115), e.g. partly paid
+			$text .= '#BASISBETRAG='.number_format($gross, 2, '.', '');
+		}
+		return $text."#\n";
 	}
 
 	/**

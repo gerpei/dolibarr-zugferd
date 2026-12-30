@@ -279,3 +279,33 @@ function zugferdTransMessage($langs, $msg)
 	$p = array_pad($parts, 4, '');
 	return $langs->trans($key, $p[0], $p[1], $p[2], $p[3]);
 }
+
+/**
+ * Cash discount (Skonto) setup for the payment term of an invoice.
+ * Setup ZUGFERD_SKONTO = payment term code:percent:days, several separated by commas, e.g. "10DSK:2:10".
+ * Can also be used by PDF templates so that PDF and XML show the same values.
+ *
+ * @param	Facture	$invoice	Invoice (cond_reglement_code)
+ * @return	array{percent:float,days:int}|array{}	Empty array if no cash discount
+ */
+function zugferdSkontoConfig($invoice)
+{
+	$cfg = zugferdGetConstString('ZUGFERD_SKONTO', '');
+	$code = !empty($invoice->cond_reglement_code) ? (string) $invoice->cond_reglement_code : '';
+	if ($cfg === '' || $code === '') {
+		return array();
+	}
+	foreach (explode(',', $cfg) as $entry) {
+		$parts = array_map('trim', explode(':', $entry));
+		if (count($parts) < 3 || $parts[0] !== $code) {
+			continue;
+		}
+		$percent = (float) str_replace(',', '.', $parts[1]);
+		$days = (int) $parts[2];
+		if ($percent <= 0 || $percent >= 100 || $days <= 0) {
+			return array();
+		}
+		return array('percent' => $percent, 'days' => $days);
+	}
+	return array();
+}

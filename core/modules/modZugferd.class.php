@@ -52,7 +52,7 @@ class modZugferd extends DolibarrModules
 		$this->descriptionlong = "ModuleZugferdDescLong";
 		$this->editor_name = 'DoliCare - Gerhard Peilstöcker';
 		$this->editor_url = 'https://dolicare.de';
-		$this->version = '1.2.1';
+		$this->version = '1.3.1';
 		$this->url_last_version = '';
 		$this->const_name = 'MAIN_MODULE_'.strtoupper($this->name);
 		$this->picto = 'bill';

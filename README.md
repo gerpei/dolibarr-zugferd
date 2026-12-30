@@ -9,14 +9,14 @@ Creates from **validated customer invoices**:
 
 Both files are stored with the invoice documents. When sending the invoice by e-mail from Dolibarr, the e-invoice is preselected as attachment.
 
-Requirements: Dolibarr **20 to 23** (tested), PHP **7.4 to 8.3** with gd, zlib, mbstring, fileinfo and simplexml. Older Dolibarr versions from 16 on may work but are not tested.
+Requirements: Dolibarr **20 to 24** (tested), PHP **7.4 to 8.3** with gd, zlib, mbstring, fileinfo and simplexml. Older Dolibarr versions from 16 on may work but are not tested.
 
-Download: [DoliStore](https://www.dolistore.com) (free, under review) or the [releases](https://github.com/gerpei/dolibarr-zugferd/releases) of this repository.
+Download: [DoliStore](https://www.dolistore.com/product.php?id=4039) (free) or the [releases](https://github.com/gerpei/dolibarr-zugferd/releases) of this repository.
 
 ## Installation
 
 1. **Home - Setup - Modules/Applications - Deploy/install external app/module**
-2. Upload `module_zugferd-1.2.1.zip` unchanged (keep the file name).
+2. Upload `module_zugferd-1.3.1.zip` unchanged (keep the file name).
 3. Enable the module **ZUGFeRD / XRechnung**.
 4. Open the module setup page and check the **master data check**.
 

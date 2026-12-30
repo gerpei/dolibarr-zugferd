@@ -9,14 +9,14 @@ Erzeugt aus **validierten Kundenrechnungen**:
 
 Beide Dateien werden bei den Dokumenten der Rechnung abgelegt. Beim Versand per E-Mail aus Dolibarr wird die E-Rechnung als Anhang vorausgewählt.
 
-Voraussetzungen: Dolibarr **20 bis 23** (getestet), PHP **7.4 bis 8.3** mit den Erweiterungen gd, zlib, mbstring, fileinfo und simplexml. Ältere Dolibarr-Versionen ab 16 können funktionieren, sind aber nicht getestet.
+Voraussetzungen: Dolibarr **20 bis 24** (getestet), PHP **7.4 bis 8.3** mit den Erweiterungen gd, zlib, mbstring, fileinfo und simplexml. Ältere Dolibarr-Versionen ab 16 können funktionieren, sind aber nicht getestet.
 
-Download: [DoliStore](https://www.dolistore.com) (kostenlos, in Prüfung) oder unter [Releases](https://github.com/gerpei/dolibarr-zugferd/releases) in diesem Repository.
+Download: [DoliStore](https://www.dolistore.com/product.php?id=4039) (kostenlos) oder unter [Releases](https://github.com/gerpei/dolibarr-zugferd/releases) in diesem Repository.
 
 ## Installation
 
 1. **Start → Einstellungen → Module/Anwendungen → Externes Modul bereitstellen/installieren**
-2. Datei `module_zugferd-1.2.1.zip` unverändert hochladen (der Dateiname muss so bleiben).
+2. Datei `module_zugferd-1.3.1.zip` unverändert hochladen (der Dateiname muss so bleiben).
 3. Modul **ZUGFeRD / XRechnung** aktivieren.
 4. Einstellungsseite des Moduls öffnen und die **Prüfung der Stammdaten** kontrollieren.
 

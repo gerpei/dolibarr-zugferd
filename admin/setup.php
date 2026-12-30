@@ -88,6 +88,11 @@ $item->setAsYesNo();
 $item->nameText = $langs->trans('ZugferdDeliveryDateIsInvoiceDate');
 $item->helpText = $langs->trans('ZugferdDeliveryDateIsInvoiceDateHelp');
 
+$item = $formSetup->newItem('ZUGFERD_SKONTO');
+$item->setAsString();
+$item->nameText = $langs->trans('ZugferdSkonto');
+$item->helpText = $langs->trans('ZugferdSkontoHelp');
+
 $item = $formSetup->newItem('ZUGFERD_DEFAULT_ZERO_CATEGORY');
 $item->setAsSelect(array(
 	'' => $langs->trans('ZugferdZeroCategoryNone'),

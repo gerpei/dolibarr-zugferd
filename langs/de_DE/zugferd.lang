@@ -16,7 +16,9 @@ ZugferdStrictModeHelp = Verlangt auch für ZUGFeRD die vollständigen Kontaktdat
 ZugferdRequireLeitweg = Leitweg-ID am Kunden verlangen
 ZugferdRequireLeitwegHelp = Wenn aktiv, wird ohne Leitweg-ID (BT-10) keine Datei erzeugt. Sonst wird die Kundennummer als Käuferreferenz verwendet.
 ZugferdDeliveryDateIsInvoiceDate = Leistungsdatum = Rechnungsdatum
-ZugferdDeliveryDateIsInvoiceDateHelp = Wenn an den Positionen kein Leistungszeitraum erfasst ist, wird das Rechnungsdatum als Liefer-/Leistungsdatum (BT-72) übertragen.
+ZugferdDeliveryDateIsInvoiceDateHelp = Liefer-/Leistungsdatum (BT-72) in dieser Reihenfolge: Feld „Liefer-/Leistungsdatum“ der Rechnung, Versanddatum der verknüpften Lieferungen (direkt oder über den Auftrag; mehrere Tage als Zeitraum BG-14), Leistungszeitraum der Positionen. Ist nichts davon vorhanden und diese Option aktiv, wird das Rechnungsdatum übertragen.
+ZugferdSkonto = Skonto (XRechnung #SKONTO#)
+ZugferdSkontoHelp = Skonto je Zahlungsbedingung: Code:Prozent:Tage, mehrere durch Komma getrennt, z. B. 10DSK:2:10. Wird bei Standardrechnungen mit offenem Betrag als #SKONTO#TAGE=10#PROZENT=2.00#BASISBETRAG=…# in die Zahlungsbedingungen (BT-20) geschrieben; Basis ist der Rechnungsbetrag brutto (wie auf dem PDF), die Frist zählt ab Rechnungsdatum. PDF-Vorlagen können dieselbe Einstellung verwenden. Den Code finden Sie unter Einstellungen > Wörterbücher > Zahlungsbedingungen.
 ZugferdDefaultZeroCategory = Steuerkategorie für 0-%-Positionen im Inland
 ZugferdDefaultZeroCategoryHelp = Gilt nur für Kunden im eigenen Land, wenn im MwSt-Wörterbuch kein Code (E, AE, Z, K, G, O) hinterlegt ist. EU-Ausland und Drittland werden automatisch erkannt.
 ZugferdZeroCategoryNone = keine (Export mit Hinweis abbrechen)
